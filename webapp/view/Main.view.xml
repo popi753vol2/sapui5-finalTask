@@ -2,5 +2,32 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m">
     <Page id="page" title="{i18n>title}">
+        <subHeader>
+            <Toolbar id="_IDGenToolbar">
+                <SearchField
+                    id="productNameFilter"
+                    width="30%"
+                    showSearchButton="false"
+                    value="{odataV2Ui>/searchQuery}"
+                    placeholder="{i18n>productNameFilterPlaceholder}"
+                    liveChange=".onFilterProducts" />
+                <ToolbarSpacer id="_IDGenToolbarSpacer1" />
+            </Toolbar>
+        </subHeader>
+        <content>
+            <List
+                id="productsList"
+                items="{path: 'odataV2>/Products'}"
+                mode="SingleSelectMaster"
+                noDataText="{i18n>productsNoData}">
+                <items>
+                    <StandardListItem id="_IDGenStandardListItem1"
+                        title="{odataV2>Name}"
+                        description="{odataV2>Description}"
+                        info="{odataV2>Price}"
+                        infoState="Success" />
+                </items>
+            </List>
+        </content>
     </Page>
 </mvc:View>
