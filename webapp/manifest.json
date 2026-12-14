@@ -89,6 +89,13 @@
       },
       "routes": [
         {
+          "name": "RouteProduct",
+          "pattern": "product/{ProductID}",
+          "target": [
+            "TargetProduct"
+          ]
+        },
+        {
           "name": "RouteMain",
           "pattern": ":?query:",
           "target": [
@@ -99,7 +106,13 @@
       "targets": {
         "TargetMain": {
           "id": "Main",
-          "name": "Main"
+          "name": "Main",
+          "controlAggregation": "pages"
+        },
+        "TargetProduct": {
+          "id": "Product",
+          "name": "Product",
+          "controlAggregation": "pages"
         }
       }
     },

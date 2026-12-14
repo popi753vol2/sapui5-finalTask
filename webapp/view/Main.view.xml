@@ -19,13 +19,15 @@
                 id="productsList"
                 items="{path: 'odataV2>/Products'}"
                 mode="SingleSelectMaster"
-                noDataText="{i18n>productsNoData}">
+                noDataText="{i18n>productsNoData}"
+                itemPress=".onProductPress">
                 <items>
                     <StandardListItem id="_IDGenStandardListItem1"
                         title="{odataV2>Name}"
                         description="{odataV2>Description}"
                         info="{odataV2>Price}"
-                        infoState="Success" />
+                        infoState="Success"
+                        type="Navigation" />
                 </items>
             </List>
         </content>

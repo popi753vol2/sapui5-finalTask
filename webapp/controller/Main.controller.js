@@ -26,6 +26,13 @@ sap.ui.define([
                 this.byId("productsList").getBinding("items").filter(aFilters);
 
             }, 250);
+        },
+
+        onProductPress(oEvent) {
+            const oContext = oEvent.getParameter("listItem").getBindingContext("odataV2");
+            this.getOwnerComponent().getRouter().navTo("RouteProduct", {
+                ProductID: String(oContext.getProperty("ID"))
+            });
         }
 
     });
