@@ -1,0 +1,12 @@
+[
+  {
+    "code": "EUR",
+    "symbol": "€",
+    "name": "Euro"
+  },
+  {
+    "code": "USD",
+    "symbol": "$",
+    "name": "US Dollar"
+  }
+]

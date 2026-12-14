@@ -10,6 +10,16 @@
     "title": "{{appTitle}}",
     "description": "{{appDescription}}",
     "resources": "resources.json",
+     "dataSources": {
+      "mainServiceV2": {
+        "uri": "/odata/v2/",
+        "type": "OData",
+        "settings": {
+          "localUri": "localService/metadataV2.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    },
     "sourceTemplate": {
       "id": "@sap/generator-fiori:basic",
       "version": "1.32.0",
@@ -46,6 +56,12 @@
       "cozy": true
     },
     "models": {
+      "odataV2": {
+        "dataSource": "mainServiceV2",
+        "settings": {
+          "defaultBindingMode": "TwoWay"
+        }
+      },
       "i18n": {
         "type": "sap.ui.model.resource.ResourceModel",
         "settings": {
@@ -69,8 +85,7 @@
         "type": "View",
         "viewType": "XML",
         "path": "project1.view",
-        "async": true,
-        "viewPath": "project1.view"
+        "async": true
       },
       "routes": [
         {

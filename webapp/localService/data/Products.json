@@ -1,0 +1,41 @@
+[
+  {
+    "createdAt": "2025-01-01T00:00:00.000Z",
+    "createdBy": "admin",
+    "modifiedAt": "2025-01-01T00:00:00.000Z",
+    "modifiedBy": "admin",
+    "ID": "3afb35fa-e2c9-40d0-8e22-90e96ead9944",
+    "Name": "The Great Gatsby",
+    "ReleaseDate": "1925-04-10",
+    "DiscontinuedDate": "1925-06-11",
+    "author": "F. Scott Fitzgerald",
+    "Price": 12.99,
+    "Rating": 50,
+    "currency_code": "USD",
+    "Description": "A classic novel about the American Dream",
+    "coverUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/The_Great_Gatsby_Cover_1925_Retouched.jpg",
+    "HasActiveEntity": false,
+    "HasDraftEntity": false,
+    "IsActiveEntity": true
+  },
+  {
+    "createdAt": "2025-01-01T00:00:00.000Z",
+    "createdBy": "admin",
+    "modifiedAt": "2025-01-01T00:00:00.000Z",
+    "modifiedBy": "admin",
+    "ID": "b2e1c1f9-3a4e-4c6d-8f0b-2d9e8f7a9c3e",
+    "Name": "To Kill a Mockingbird",
+    "ReleaseDate": "1960-07-11",
+    "DiscontinuedDate": "1961-09-11",
+    "author": "Harper Lee",
+    "Price": 14.99,
+    "Rating": 95,
+    "currency_code": "USD",
+    "Description": "A novel about racial injustice in the Deep South",
+    "coverUrl": "https://upload.wikimedia.org/wikipedia/en/7/79/To_Kill_a_Mockingbird.JPG",
+    "HasActiveEntity": false,
+    "HasDraftEntity": false,
+    "IsActiveEntity": true
+  }
+  
+]
