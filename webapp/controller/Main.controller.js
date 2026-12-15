@@ -33,7 +33,12 @@ sap.ui.define([
             this.getOwnerComponent().getRouter().navTo("RouteProduct", {
                 ProductID: String(oContext.getProperty("ID"))
             });
-        }
+        },
 
+        onAddProduct() {
+            this.getOwnerComponent().getRouter().navTo("RouteProduct", {
+                ProductID: "new"
+            });
+        }
     });
 });

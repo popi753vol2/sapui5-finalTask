@@ -8,8 +8,9 @@
         navButtonPress=".onNavBack">
         <content>
             <ObjectHeader id="_IDGenObjectHeader1"
+                title="{= ${odataV2Ui>/isNew} ? ${i18n>createProductTitle} : ${odataV2>Name} }"
                 intro="{odataV2>Description}"
-                number="{odataV2>Price}" />
+                number="{= ${odataV2Ui>/isNew} ? '' : ${odataV2>Price}}" />
             <Panel id="_IDGenPanel"
                 headerText="{i18n>productInformation}"
                 >
@@ -19,39 +20,55 @@
                         <Input
                             id="productName"
                             value="{odataV2>Name}"
-                            editable="false" />
+                            editable="{odataV2Ui>/isEditing}" />
                         <Label id="_IDGenLabel1" text="{i18n>description}" labelFor="productDescription" />
                         <TextArea
                             id="productDescription"
                             value="{odataV2>Description}"
                             rows="3"
                             width="100%"
-                            editable="false" />
+                            editable="{odataV2Ui>/isEditing}" />
                         <Label id="_IDGenLabel2" text="{i18n>releaseDate}" labelFor="productReleaseDate" />
                         <DatePicker
                             id="productReleaseDate"
                             dateValue="{odataV2>ReleaseDate}"
-                            editable="false" />
+                            editable="{odataV2Ui>/isEditing}" />
                         <Label id="_IDGenLabel3" text="{i18n>discontinuedDate}" labelFor="productDiscontinuedDate" />
                         <DatePicker
                             id="productDiscontinuedDate"
                             dateValue="{odataV2>DiscontinuedDate}"
-                            editable="false" />
+                            editable="{odataV2Ui>/isEditing}" />
                         <Label id="_IDGenLabel4" text="{i18n>rating}" labelFor="productRating" />
                         <Input
                             id="productRating"
                             value="{odataV2>Rating}"
                             type="Number"
-                            editable="false" />
+                            editable="{odataV2Ui>/isEditing}" />
                         <Label id="_IDGenLabel5" text="{i18n>price}" labelFor="productPrice" />
                         <Input
                             id="productPrice"
                             value="{odataV2>Price}"
                             type="Number"
-                            editable="false" />
+                            editable="{odataV2Ui>/isEditing}" />
                     </VBox>
                 </content>
             </Panel>
         </content>
+        <footer>
+            <OverflowToolbar id="_IDGenOverflowToolbar">
+            <Button id="saveButton"
+                    text="{i18n>save}"
+                    type="Emphasized"
+                    visible="{odataV2Ui>/isEditing}"
+                    enabled="{= !${odataV2Ui>/isSaving} }"
+                    press=".onSaveProduct" />
+                <Button id="cancelButton"
+                    text="{i18n>cancel}"
+                    visible="{odataV2Ui>/isEditing}"
+                    enabled="{= !${odataV2Ui>/isSaving} }"
+                    press=".onCancelEdit" />
+                
+            </OverflowToolbar>
+        </footer>
     </Page>
 </mvc:View>

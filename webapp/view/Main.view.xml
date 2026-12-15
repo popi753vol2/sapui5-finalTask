@@ -12,6 +12,12 @@
                     placeholder="{i18n>productNameFilterPlaceholder}"
                     liveChange=".onFilterProducts" />
                 <ToolbarSpacer id="_IDGenToolbarSpacer1" />
+                <Button
+                    id="addButton"
+                    text="{i18n>addRecord}"
+                    icon="sap-icon://add"
+                    type="Emphasized"
+                    press=".onAddProduct" />
             </Toolbar>
         </subHeader>
         <content>
