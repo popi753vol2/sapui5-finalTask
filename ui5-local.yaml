@@ -29,6 +29,17 @@ server:
       afterMiddleware: compression
       configuration:
         ignoreCertErrors: false # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be accepted
+    - name: sap-fe-mockserver
+      beforeMiddleware: csp
+      configuration:
+        mountPath: /
+        watch: true
+        services:
+          - urlPath: /odata/v2
+            metadataPath: ./webapp/localService/metadataV2.xml
+            mockdataPath: ./webapp/localService/data
+            generateMockData: false
+        annotations: []
 builder:
   resources:
     excludes:
