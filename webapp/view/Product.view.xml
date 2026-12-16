@@ -66,7 +66,11 @@
                     enabled="{= !${odataV2Ui>/isEditing} &amp;&amp; !${odataV2Ui>/isSaving} }"
                     press=".onDeleteProduct" />
                 <ToolbarSpacer id="_IDGenToolbarSpacer" />
-                <Button id="saveButton"
+                <Button id="_IDGenButton"
+                    text="{i18n>edit}"
+                    visible="{= !${odataV2Ui>/isNew} &amp;&amp; !${odataV2Ui>/isEditing} }"
+                    press=".onEditProduct" />
+               <Button id="saveButton"
                     text="{i18n>save}"
                     type="Emphasized"
                     visible="{odataV2Ui>/isEditing}"
@@ -77,8 +81,8 @@
                     visible="{odataV2Ui>/isEditing}"
                     enabled="{= !${odataV2Ui>/isSaving} }"
                     press=".onCancelEdit" />
-                
-            </OverflowToolbar>
+                    
+                                </OverflowToolbar>
         </footer>
     </Page>
 </mvc:View>
