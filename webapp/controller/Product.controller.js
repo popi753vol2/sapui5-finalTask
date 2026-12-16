@@ -37,7 +37,8 @@ sap.ui.define([
                 oView.setBindingContext(oContext, "odataV2");
                 this.setUiState({
                     isNew: true,
-                    isEditing: true
+                    isEditing: true,
+                    isSaving: false
                 });
                 return;
             }
@@ -56,6 +57,10 @@ sap.ui.define([
                 isEditing: false,
                 isSaving: false
             });
+        },
+
+        onEditProduct() {
+            this.getView().getModel("odataV2Ui").setProperty("/isEditing", true);
         },
 
         onCancelEdit() {
@@ -81,10 +86,9 @@ sap.ui.define([
             const oView = this.getView();
             const oContext = oView.getBindingContext("odataV2");
             const oModel = oView.getModel("odataV2");
-            const oBundle = oView.getModel("i18n").getResourceBundle();
 
             if (!oContext || !String(oContext.getProperty("Name") || "").trim()) {
-                MessageBox.error(oBundle.getText("productNameRequired"));
+                MessageBox.error(this.getText("productNameRequired"));
                 return;
             }
 
@@ -103,11 +107,11 @@ sap.ui.define([
                     });
 
                     if (bHasFailedResponse) {
-                        this.showSaveError(oBundle.getText("saveProductFailed"));
+                        this.showSaveError(this.getText("saveProductFailed"));
                         return;
                     }
 
-                    MessageToast.show(oBundle.getText("productSaved"));
+                    MessageToast.show(this.getText("productSaved"));
                     this.setUiState({
                         isNew: false,
                         isEditing: false,
@@ -116,7 +120,7 @@ sap.ui.define([
                     this.getOwnerComponent().getRouter().navTo("RouteMain");
                 },
                 error: (oError) => {
-                    this.showSaveError(oError.message || oBundle.getText("saveProductFailed"));
+                    this.showSaveError(oError.message || this.getText("saveProductFailed"));
                 }
             });
         },
@@ -125,6 +129,48 @@ sap.ui.define([
             const oUiModel = this.getView().getModel("odataV2Ui");
             Object.keys(mState).forEach((sProperty) => {
                 oUiModel.setProperty("/" + sProperty, mState[sProperty]);
+            });
+        },
+
+        onDeleteProduct() {
+            const oView = this.getView();
+            const oContext = oView.getBindingContext("odataV2");
+            const oUiModel = oView.getModel("odataV2Ui");
+
+            if (!oContext) {
+                MessageBox.error(this.getText("deleteProductFailed"));
+                return;
+            }
+
+            if (oUiModel.getProperty("/isEditing") || oUiModel.getProperty("/isSaving")) {
+                return;
+            }
+
+            MessageBox.confirm(this.getText("confirmDeleteProduct"), {
+                actions: [MessageBox.Action.DELETE, MessageBox.Action.CANCEL],
+                emphasizedAction: MessageBox.Action.DELETE,
+                onClose: (sAction) => {
+                    if (sAction !== MessageBox.Action.DELETE) {
+                        return;
+                    }
+
+                    oUiModel.setProperty("/isSaving", true);
+                    this.getModel("odataV2").remove(oContext.getPath(), {
+                        success: () => {
+                            MessageToast.show(this.getText("productDeleted"));
+                            this.setUiState({
+                                isNew: false,
+                                isEditing: false,
+                                isSaving: false
+                            });
+                            this.getOwnerComponent().getRouter().navTo("RouteMain");
+                        },
+                        error: (oError) => {
+                            oUiModel.setProperty("/isSaving", false);
+                            MessageBox.error(oError.message || this.getText("deleteProductFailed"));
+                        }
+                    });
+                }
             });
         },
 

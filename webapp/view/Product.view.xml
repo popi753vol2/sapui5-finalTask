@@ -56,7 +56,17 @@
         </content>
         <footer>
             <OverflowToolbar id="_IDGenOverflowToolbar">
-            <Button id="saveButton"
+
+                <Button
+                    id="deleteProductButton"
+                    text="{i18n>deleteRecord}"
+                    icon="sap-icon://delete"
+                    type="Reject"
+                    visible="{= !${odataV2Ui>/isNew} }"
+                    enabled="{= !${odataV2Ui>/isEditing} &amp;&amp; !${odataV2Ui>/isSaving} }"
+                    press=".onDeleteProduct" />
+                <ToolbarSpacer id="_IDGenToolbarSpacer" />
+                <Button id="saveButton"
                     text="{i18n>save}"
                     type="Emphasized"
                     visible="{odataV2Ui>/isEditing}"
